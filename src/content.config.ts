@@ -78,6 +78,12 @@ const globals = defineCollection({
     metaaAboutHeading: z.string(),
     metaaAboutText: z.string(),
     ticketsHref: z.string(),
+    dateStart: z.string(),
+    dateEnd: z.string(),
+    archives: z.array(z.object({ label: z.string(), href: z.string().url() })),
+    instagramHref: z.string().url(),
+    linkedinHref: z.string().url(),
+    newsletterHref: z.string().url(),
   }),
 });
 

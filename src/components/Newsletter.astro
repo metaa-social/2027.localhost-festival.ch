@@ -1,0 +1,17 @@
+---
+import * as m from "../paraglide/messages";
+
+// Link to the Mailjet signup form. Mailjet only accepts signups sent from its
+// own page, so an email field here would not work.
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<a class:list={["newsletter", className]} href={href} target="_blank">
+  <span class="newsletter__label">{m.newsletter_label()}</span>
+  <span class="newsletter__button">{m.newsletter_submit()}</span>
+</a>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* TEMPORARY: 2026 font. For the new one, put the .woff2 in public/ and change this block. */
 @font-face {
   font-family: Gerrit;
   font-style: normal;
@@ -23,6 +24,9 @@
   --color-spring-green: #66E64D;
   --color-silver: #CCCCCC;
   --color-black: #000000;
+  --color-white: #ffffff;
+  --color-orange-light: #fca461;
+  --color-orange-dark: #fb5323;
   --color-lavender: #B19CE2;
   /* --color-lavender: #b9a6e6; */
 
@@ -217,43 +221,139 @@
     content: "■" 
   }
 
+  /* ---- 2027 holding page ---- */
+
+  .holding {
+    @apply relative isolate;
+    @apply flex flex-col justify-between gap-y-16;
+    @apply min-h-dvh py-6 tablet:py-8;
+  }
+
+  /* "Bubble": rounded outline around the text */
+  .bubble {
+    --bubble-size: 0.3em; /* outline thickness */
+
+    & .bubble__word {
+      @apply whitespace-nowrap;
+    }
+
+    & .bubble__outline {
+      @apply relative -z-10 inline overflow-visible align-baseline;
+      @apply pointer-events-none select-none;
+      margin-right: -1px;
+      fill: var(--color-white);
+      stroke: var(--color-white);
+      stroke-width: calc(var(--bubble-size) * 2);
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+  }
+
+  a:hover > .bubble {
+    @apply text-orange-dark;
+  }
+
+  .bubbleArrow {
+    @apply inline-block overflow-visible;
+    width: 2.04em;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    & .bubbleArrow__outline {
+      stroke: var(--color-white);
+      stroke-width: 66;
+    }
+
+    & .bubbleArrow__line {
+      stroke: currentColor;
+      stroke-width: 10;
+    }
+  }
+
+  .contours {
+    @apply absolute top-0 left-1/2 -translate-x-1/2 -z-20;
+    @apply w-dvw min-w-[900px] max-w-none;
+    @apply pointer-events-none;
+    fill: none;
+    stroke: rgb(255 255 255 / 0.55);
+    stroke-width: 2px;
+
+    & path {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .hero {
+    @apply mx-auto w-fit;
+    @apply leading-[1.24] tracking-normal whitespace-nowrap;
+    font-size: clamp(2.5rem, 9.6vw, 11rem);
+
+    & .bubble {
+      --bubble-size: 0.2em;
+    }
+
+    & .hero__dates {
+      @apply flex items-center justify-between;
+    }
+  }
+
   .pageHeader {
-    @apply mt-[18px] tablet:mt-8;
-    @apply grid grid-cols-2 gap-3 tablet:gap-8 tablet:grid-cols-[auto_auto_1fr_auto_auto];
+    @apply grid grid-cols-2 gap-x-8 gap-y-6;
+    @apply tablet:grid-cols-[auto_1fr_auto_auto];
+    @apply desktop:grid-cols-[203fr_789fr_206fr_82fr];
+  }
 
-    & .pageHeader__title {
-      @apply col-span-1;
-      @apply not-tablet:leading-none;
-      @apply tablet:order-1;
+  .pageFooter {
+    @apply flex flex-col gap-10;
+    @apply tablet:flex-row tablet:justify-between;
+
+    & h2 {
+      @apply mb-6;
     }
 
-    & .pageHeader__punchline {
-      @apply col-span-1;
-      @apply tablet:order-2;
+    & .pageFooter__contact {
+      @apply grid grid-cols-[auto_1fr] content-between gap-x-3;
     }
 
-    & .pageHeader__video {
-      @apply col-span-full;
-      @apply tablet:order-5;
-      
+    & .pageFooter__contact__title {
+      @apply col-span-full tablet:col-span-1 tablet:col-start-2;
     }
 
-    & .pageHeader__datetime {
-      @apply tablet:order-3;
-      @apply tablet:col-start-4;
-      
+    & .pageFooter__socials {
+      @apply flex gap-x-2.5 tablet:col-start-1;
     }
-    
-    & .pageHeader__org {
-      @apply tablet:order-4;
+  }
 
+  .social {
+    @apply grid place-items-center size-9 rounded-full bg-white;
+    @apply transition-colors duration-base;
+
+    &:hover {
+      @apply bg-black text-white;
     }
 
-    /* @variant desktop { */
-    /*   grid-template-columns: auto; */
-    /* } */
+    & svg {
+      @apply size-5;
+    }
+  }
 
-    
+  .newsletter {
+    @apply flex gap-x-1.5 min-w-0;
+
+    & .newsletter__label {
+      @apply flex items-center h-9 px-4 grow tablet:w-56;
+      @apply rounded-full border-2 border-white;
+    }
+
+    & .newsletter__button {
+      @apply flex items-center h-9 px-6 rounded-full bg-white text-xs whitespace-nowrap;
+      @apply transition-colors duration-base;
+    }
+
+    &:hover .newsletter__button {
+      @apply bg-black text-white;
+    }
   }
 
   .nav {
@@ -356,7 +456,7 @@
     /* --gap-y-base: 0.5rem; */
   }
 
-  a[href^="http"]:after {
+  a[href^="http"]:not(.social, .newsletter, :has(.bubble)):after {
     content: " ↗";
   }
 
@@ -383,12 +483,8 @@
   }
 
   body {
-    @apply bg-lavender;
-    @apply text-base leading-[1.2] tracking-[0.32px];
-   
-    @variant tablet {
-      @apply text-xl leading-[1.1] tracking-[0.4px];
-    }  
+    background: linear-gradient(98deg, var(--color-orange-light), var(--color-orange-dark));
+    @apply text-base leading-[1.25] tracking-[0.32px];
 
     & > * {
       @apply max-w-(--content-width) w-full mx-auto;

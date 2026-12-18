@@ -34,5 +34,9 @@
   "partner_partner": "Partners",
   "partner_school": "School Partners",
   "organization": "Organization",
-  "identity": "Identity & Website"
+  "identity": "Identity & Website",
+  "archives": "Archives",
+  "newsletter_title": "Newsletter",
+  "newsletter_label": "Stay in touch",
+  "newsletter_submit": "Sign up"
 }

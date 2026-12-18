@@ -1,10 +1,10 @@
 ---
 slug: en
-title: localhost:2026
-description: A METAA association event on digital arts and experimental tech at Espace Amaretto & Pyxis. Talks, workshops and performances. Lausanne 20–22.03.2026 
+title: localhost:2027
+description: A METAA association event on digital arts and experimental tech. Lausanne 19–21.03.2027
 punchline: Festival for experimental media art and digital cultures
-dateText: 20→22.03.2026
-addressText: Lausanne, CH
+dateText: 19→21.03.2027
+addressText: Lausanne, Switzerland
 orgName: Media Experiments in Technology and Art Association
 orgAbbrev: METAA
 orgHref: https://metaa.ch/
@@ -15,6 +15,16 @@ metaaAboutHeading: METAA is a non-profit Swiss association dedicated to promotin
 metaaAboutText: Since 2020, the Release Candidate Award has recognized the most daring graduation projects from the Media & Interaction Design (ECAL) and Media Design (HEAD) programs. This award provides the winners with professional exposure during localhost festival, thus sharing their critical insights as emerging talents with a broader audience.
 partnersText: localhost could not exist without our partners, METAA members and volunteers who contributed to make this event what it is.
 ticketsHref: https://infomaniak.events/fr-ch/conferences/localhost2026/99766be8-70a2-4773-a185-6f43bdb62e46/events/388428
+dateStart: "19"
+dateEnd: "21.03"
+archives:
+  - label: 2026.localhost-festival.ch
+    href: https://2026.localhost-festival.ch
+  - label: 2025.localhost-festival.ch
+    href: https://2025.localhost-festival.ch
+instagramHref: https://www.instagram.com/localhost_festival/
+linkedinHref: https://www.linkedin.com/company/104219349/
+newsletterHref: https://xkiv1.mjt.lu/wgt/xkiv1/stkm/form?c=6d0f7519
 ---
 
 Organized by METAA and guided by the theme “Break the Loop”, localhost:2026 celebrates experimental artistic practices and digital cultures.

@@ -1,0 +1,15 @@
+---
+// Text with a thick rounded outline (the "bubble").
+// The outline is an SVG copy of each word, placed exactly on the text baseline.
+// It is drawn behind ALL texts (z-index), so it never covers a neighbouring line.
+// Thickness: --bubble-size in global.css. Works with any font.
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const words = text.split(" ");
+---
+
+<span class:list={["bubble", className]}>{words.map((word, i) => <>{i > 0 && " "}<span class="bubble__word"><svg class="bubble__outline" width="1" height="1" aria-hidden="true"><text x="0" y="1">{word}</text></svg>{word}</span></>)}</span>
