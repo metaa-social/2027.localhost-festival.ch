@@ -305,7 +305,7 @@
   }
 
   .pageFooter {
-    @apply flex flex-col gap-10;
+    @apply relative flex flex-col gap-10;
     @apply tablet:flex-row tablet:justify-between;
 
     & h2 {
@@ -313,15 +313,17 @@
     }
 
     & .pageFooter__contact {
-      @apply grid grid-cols-[auto_1fr] content-between gap-x-3;
+      @apply grid grid-cols-[1fr_auto] content-between gap-x-3 tablet:grid-cols-1;
     }
 
     & .pageFooter__contact__title {
-      @apply col-span-full tablet:col-span-1 tablet:col-start-2;
+      @apply col-start-2 tablet:col-start-1;
     }
 
     & .pageFooter__socials {
-      @apply flex gap-x-2.5 tablet:col-start-1;
+      @apply flex gap-x-2.5;
+      /* centered on the page, alone on the left on mobile */
+      @apply tablet:absolute tablet:bottom-0 tablet:left-1/2 tablet:-translate-x-1/2;
     }
   }
 
@@ -339,19 +341,10 @@
   }
 
   .newsletter {
-    @apply flex gap-x-1.5 min-w-0;
+    @apply flex items-center w-fit h-9 px-6 rounded-full bg-white text-xs whitespace-nowrap;
+    @apply transition-colors duration-base;
 
-    & .newsletter__label {
-      @apply flex items-center h-9 px-4 grow tablet:w-56;
-      @apply rounded-full border-2 border-white;
-    }
-
-    & .newsletter__button {
-      @apply flex items-center h-9 px-6 rounded-full bg-white text-xs whitespace-nowrap;
-      @apply transition-colors duration-base;
-    }
-
-    &:hover .newsletter__button {
+    &:hover {
       @apply bg-black text-white;
     }
   }
@@ -444,7 +437,7 @@
 
 @layer base {
   :root {
-    --px: calc(0.75rem);
+    --px: calc(1.5rem);
     --content-width: min(calc(100svw - var(--px) * 2), var(--max-content-width));
    
 
@@ -471,6 +464,12 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  /* The contour lines are wider than a phone screen. Clip them, or phones zoom the page out. */
+  html,
+  body {
+    overflow-x: clip;
   }
 
   body {

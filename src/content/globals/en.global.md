@@ -23,7 +23,6 @@ archives:
   - label: 2025.localhost-festival.ch
     href: https://2025.localhost-festival.ch
 instagramHref: https://www.instagram.com/localhost_festival/
-linkedinHref: https://www.linkedin.com/company/104219349/
 newsletterHref: https://xkiv1.mjt.lu/wgt/xkiv1/stkm/form?c=6d0f7519
 ---
 

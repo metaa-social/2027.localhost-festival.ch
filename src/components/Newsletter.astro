@@ -12,6 +12,5 @@ const { href, class: className } = Astro.props;
 ---
 
 <a class:list={["newsletter", className]} href={href} target="_blank">
-  <span class="newsletter__label">{m.newsletter_label()}</span>
-  <span class="newsletter__button">{m.newsletter_submit()}</span>
+  {m.newsletter_submit()}
 </a>

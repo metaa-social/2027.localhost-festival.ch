@@ -82,7 +82,6 @@ const globals = defineCollection({
     dateEnd: z.string(),
     archives: z.array(z.object({ label: z.string(), href: z.string().url() })),
     instagramHref: z.string().url(),
-    linkedinHref: z.string().url(),
     newsletterHref: z.string().url(),
   }),
 });
