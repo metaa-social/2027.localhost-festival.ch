@@ -22,6 +22,10 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v6
+        with:
+          # TEMPORARY: publish the 2026 site until the 2027 font is ready.
+          # Remove "with" and "ref" to publish the 2027 page from main.
+          ref: 3ebdbcdccc5d857d77e3524acb058d9a17fa1a26
       - name: Install, build, and upload your site output
         uses: withastro/action@v5
         # with:
