@@ -40,10 +40,10 @@ const {
     <header class="pageHeader">
       <Bubble text={title} class="pageHeader__title" />
       <Bubble text={punchline} class="pageHeader__punchline" />
-      <span class="pageHeader__datetime">
+      <span class="pageHeader__datetime bubbleGroup">
         <Bubble text={dateText} /><br /><Bubble text={addressText} />
       </span>
-      <span class="pageHeader__org">
+      <span class="pageHeader__org bubbleGroup">
         <Bubble text={m.hosted_by()} /><br /><a href={orgHref}><Bubble text={orgAbbrev} /></a>
       </span>
     </header>
@@ -56,7 +56,7 @@ const {
     </div>
 
     <footer class="pageFooter">
-      <div class="pageFooter__archives">
+      <div class="pageFooter__archives bubbleGroup">
         <h2><Bubble text={m.archives()} /></h2>
         <ul>
           {archives.map(({ label, href }) => (
@@ -66,7 +66,6 @@ const {
       </div>
 
       <div class="pageFooter__contact">
-        <h2 class="pageFooter__contact__title"><Bubble text={m.newsletter_title()} /></h2>
         <div class="pageFooter__socials">
           <a class="social" href={instagramHref} target="_blank" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -76,7 +75,10 @@ const {
             </svg>
           </a>
         </div>
-        <Newsletter href={newsletterHref} class="pageFooter__newsletter" />
+        <div class="pageFooter__newsletter bubbleGroup">
+          <h2><Bubble text={m.newsletter_title()} /></h2>
+          <Newsletter href={newsletterHref} />
+        </div>
       </div>
     </footer>
   </main>

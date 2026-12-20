@@ -1,9 +1,19 @@
 ---
-// Long arrow of the main title. Sized in em, so it follows the text size.
-const d = "M0 36H284M236 0L284 36L236 72";
+// Long arrow of the main title. The shaft fills the free width of the row.
+// The head has a fixed size: its viewBox maps 100 units to 1em.
+const head =
+  "M-2.05 -4.5L8.97 -4.5C15.02 -4.5 17.72 -10.65 13.52 -15.05L4.42 -24.6C3.97 -25.05 4.12 -25.5 4.77 -25.5L13.57 -25.5C13.92 -25.5 14.22 -25.4 14.52 -25.1L37.82 -0.55C38.12 -0.21 38.12 0.2 37.82 0.55L14.52 25.05C14.22 25.35 13.92 25.45 13.57 25.45L4.82 25.45C4.17 25.45 3.97 25 4.42 24.55L13.47 15.05C17.62 10.7 14.97 4.5 8.92 4.5L-2.05 4.5Z";
 ---
 
-<svg class="bubbleArrow" viewBox="0 0 284 72" role="img" aria-label="→">
-  <path class="bubbleArrow__outline" d={d}></path>
-  <path class="bubbleArrow__line" d={d}></path>
+<svg class="bubbleArrow" role="img" aria-label="→">
+  {
+    ["outline", "line"].map((part) => (
+      <svg class={`bubbleArrow__${part}`} y="50%">
+        <rect x="0" y="-0.045em" width="100%" height="0.09em" />
+        <svg x="100%" width="1em" height="1em" viewBox="0 0 100 100">
+          <path d={head} />
+        </svg>
+      </svg>
+    ))
+  }
 </svg>

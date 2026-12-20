@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* TEMPORARY: 2026 font. For the new one, put the .woff2 in public/ and change this block. */
 @font-face {
-  font-family: Gerrit;
+  font-family: "Ease Display";
   font-style: normal;
+  font-weight: 400;
   font-display: block;
-  src: url("/gerrit.woff2") format("woff2");
+  src: url("/ease-display-regular.woff2") format("woff2");
 }
 
 @theme {
   --text-xl--line-height: 1.1;
 
-  --font-sans: "Gerrit";
+  --font-sans: "Ease Display", sans-serif;
   --color-brand: #b09ce3;
 
   --breakpoint-tablet: 48rem; /* 768 px smaller ipads */ 
@@ -25,10 +25,12 @@
   --color-silver: #CCCCCC;
   --color-black: #000000;
   --color-white: #ffffff;
-  --color-orange-light: #fca461;
-  --color-orange-dark: #fb5323;
+  --color-orange-light: #ff8930;
+  --color-orange-dark: #ff620e;
   --color-lavender: #B19CE2;
   /* --color-lavender: #b9a6e6; */
+
+  --drop-shadow-bubble: max(2px, 0.03em) max(2px, 0.03em) max(6px, 0.08em) rgb(0 0 0 / 0.25);
 
   --duration-base: 250ms;
  
@@ -231,22 +233,60 @@
 
   /* "Bubble": rounded outline around the text */
   .bubble {
-    --bubble-size: 0.3em; /* outline thickness */
+    /* Outline thickness. Two lines of text join only if x-height + 2 x this >= line height. */
+    --bubble-size: 0.34em;
 
     & .bubble__word {
       @apply whitespace-nowrap;
     }
 
+    /* Zero-width shape behind the word: an SVG copy (outer shape) and a text copy
+       (::after) in the same grid cell, both on the baseline of the word. */
     & .bubble__outline {
-      @apply relative -z-10 inline overflow-visible align-baseline;
+      @apply relative -z-10 inline-grid w-0 items-baseline align-baseline text-white;
       @apply pointer-events-none select-none;
-      margin-right: -1px;
-      fill: var(--color-white);
-      stroke: var(--color-white);
-      stroke-width: calc(var(--bubble-size) * 2);
-      stroke-linejoin: round;
-      stroke-linecap: round;
+
+      & > svg,
+      &::after {
+        @apply col-start-1 row-start-1;
+      }
+
+      & > svg {
+        @apply h-px w-full;
+        fill: var(--color-white);
+        stroke: var(--color-white);
+        stroke-width: calc(var(--bubble-size) * 2);
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+
+      & svg {
+        @apply overflow-visible;
+      }
+
+      /* A thick stroke leaves holes next to small shapes (dots, counters). These shadows
+         fill them: copies of the word in rings, inside the stroke.
+         Generated list: 24, 16, 12 and 8 copies at 100%, 75%, 50% and 25% of --s. */
+      &::after {
+        --s: calc(var(--bubble-size) - 0.5px);
+
+        content: attr(data-word);
+
+        text-shadow:
+          calc(var(--s) * 1) 0, calc(var(--s) * .9659) calc(var(--s) * .2588), calc(var(--s) * .866) calc(var(--s) * .5), calc(var(--s) * .7071) calc(var(--s) * .7071), calc(var(--s) * .5) calc(var(--s) * .866), calc(var(--s) * .2588) calc(var(--s) * .9659), 0 calc(var(--s) * 1), calc(var(--s) * -.2588) calc(var(--s) * .9659), calc(var(--s) * -.5) calc(var(--s) * .866), calc(var(--s) * -.7071) calc(var(--s) * .7071), calc(var(--s) * -.866) calc(var(--s) * .5), calc(var(--s) * -.9659) calc(var(--s) * .2588), calc(var(--s) * -1) 0, calc(var(--s) * -.9659) calc(var(--s) * -.2588), calc(var(--s) * -.866) calc(var(--s) * -.5), calc(var(--s) * -.7071) calc(var(--s) * -.7071), calc(var(--s) * -.5) calc(var(--s) * -.866), calc(var(--s) * -.2588) calc(var(--s) * -.9659), 0 calc(var(--s) * -1), calc(var(--s) * .2588) calc(var(--s) * -.9659), calc(var(--s) * .5) calc(var(--s) * -.866), calc(var(--s) * .7071) calc(var(--s) * -.7071), calc(var(--s) * .866) calc(var(--s) * -.5), calc(var(--s) * .9659) calc(var(--s) * -.2588),
+          calc(var(--s) * .7356) calc(var(--s) * .1463), calc(var(--s) * .6236) calc(var(--s) * .4167), calc(var(--s) * .4167) calc(var(--s) * .6236), calc(var(--s) * .1463) calc(var(--s) * .7356), calc(var(--s) * -.1463) calc(var(--s) * .7356), calc(var(--s) * -.4167) calc(var(--s) * .6236), calc(var(--s) * -.6236) calc(var(--s) * .4167), calc(var(--s) * -.7356) calc(var(--s) * .1463), calc(var(--s) * -.7356) calc(var(--s) * -.1463), calc(var(--s) * -.6236) calc(var(--s) * -.4167), calc(var(--s) * -.4167) calc(var(--s) * -.6236), calc(var(--s) * -.1463) calc(var(--s) * -.7356), calc(var(--s) * .1463) calc(var(--s) * -.7356), calc(var(--s) * .4167) calc(var(--s) * -.6236), calc(var(--s) * .6236) calc(var(--s) * -.4167), calc(var(--s) * .7356) calc(var(--s) * -.1463),
+          calc(var(--s) * .5) 0, calc(var(--s) * .433) calc(var(--s) * .25), calc(var(--s) * .25) calc(var(--s) * .433), 0 calc(var(--s) * .5), calc(var(--s) * -.25) calc(var(--s) * .433), calc(var(--s) * -.433) calc(var(--s) * .25), calc(var(--s) * -.5) 0, calc(var(--s) * -.433) calc(var(--s) * -.25), calc(var(--s) * -.25) calc(var(--s) * -.433), 0 calc(var(--s) * -.5), calc(var(--s) * .25) calc(var(--s) * -.433), calc(var(--s) * .433) calc(var(--s) * -.25),
+          calc(var(--s) * .231) calc(var(--s) * .0957), calc(var(--s) * .0957) calc(var(--s) * .231), calc(var(--s) * -.0957) calc(var(--s) * .231), calc(var(--s) * -.231) calc(var(--s) * .0957), calc(var(--s) * -.231) calc(var(--s) * -.0957), calc(var(--s) * -.0957) calc(var(--s) * -.231), calc(var(--s) * .0957) calc(var(--s) * -.231), calc(var(--s) * .231) calc(var(--s) * -.0957);
+      }
     }
+  }
+
+  /* One layer = one white shape with one shadow. A later layer is drawn over an earlier one.
+     Bubbles in a .bubbleGroup share one layer. */
+  .bubbleGroup,
+  .bubble:not(.bubbleGroup *),
+  .bubbleArrow {
+    @apply isolate drop-shadow-bubble;
   }
 
   a:hover > .bubble {
@@ -254,20 +294,31 @@
   }
 
   .bubbleArrow {
-    @apply inline-block overflow-visible;
-    width: 2.04em;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    --arrow-head: 0.38em; /* the head is in the right margin of the box */
+
+    @apply w-0 grow overflow-visible;
+    height: 0.64em; /* puts the centre line 0.32em above the baseline */
+    margin-left: 0.18em;
+    margin-right: calc(var(--arrow-head) + 0.085em);
+
+    & svg {
+      @apply overflow-visible;
+    }
 
     & .bubbleArrow__outline {
+      fill: var(--color-white);
       stroke: var(--color-white);
-      stroke-width: 66;
+      stroke-width: calc(var(--bubble-size) * 2);
+      stroke-linejoin: round;
+
+      /* The head is in a scaled viewBox. Keep the stroke width in em. */
+      & path {
+        vector-effect: non-scaling-stroke;
+      }
     }
 
     & .bubbleArrow__line {
-      stroke: currentColor;
-      stroke-width: 10;
+      fill: currentColor;
     }
   }
 
@@ -286,15 +337,32 @@
 
   .hero {
     @apply mx-auto w-fit;
-    @apply leading-[1.24] tracking-normal whitespace-nowrap;
+    /* Tight lines: the bubbles of the dates go over the bubble of the title. */
+    @apply leading-[0.985] tracking-normal whitespace-nowrap;
     font-size: clamp(2.5rem, 9.6vw, 11rem);
 
-    & .bubble {
-      --bubble-size: 0.2em;
+    /* A thinner outline leaves a gap between the "1" and the "0" of "21.03". */
+    & .bubble,
+    & .bubbleArrow {
+      --bubble-size: 0.24em;
     }
 
+    /* No x-height band here: the outline follows the letters only. */
+    & .bubble__outline rect {
+      @apply hidden;
+    }
+
+    /* Stacking order: start date, arrow, end date. */
     & .hero__dates {
-      @apply flex items-center justify-between;
+      @apply isolate flex items-baseline;
+
+      & > .bubbleArrow {
+        @apply z-1;
+      }
+
+      & > :first-child {
+        @apply z-2;
+      }
     }
   }
 
@@ -306,18 +374,10 @@
 
   .pageFooter {
     @apply relative flex flex-col gap-10;
-    @apply tablet:flex-row tablet:justify-between;
-
-    & h2 {
-      @apply mb-6;
-    }
+    @apply tablet:flex-row tablet:items-end tablet:justify-between;
 
     & .pageFooter__contact {
-      @apply grid grid-cols-[1fr_auto] content-between gap-x-3 tablet:grid-cols-1;
-    }
-
-    & .pageFooter__contact__title {
-      @apply col-start-2 tablet:col-start-1;
+      @apply grid grid-cols-[1fr_auto] items-end gap-x-3 tablet:grid-cols-1;
     }
 
     & .pageFooter__socials {
@@ -328,7 +388,7 @@
   }
 
   .social {
-    @apply grid place-items-center size-9 rounded-full bg-white;
+    @apply grid place-items-center size-9 rounded-full bg-white drop-shadow-bubble;
     @apply transition-colors duration-base;
 
     &:hover {
@@ -337,15 +397,6 @@
 
     & svg {
       @apply size-5;
-    }
-  }
-
-  .newsletter {
-    @apply flex items-center w-fit h-9 px-6 rounded-full bg-white text-xs whitespace-nowrap;
-    @apply transition-colors duration-base;
-
-    &:hover {
-      @apply bg-black text-white;
     }
   }
 
@@ -482,8 +533,8 @@
   }
 
   body {
-    background: linear-gradient(98deg, var(--color-orange-light), var(--color-orange-dark));
-    @apply text-base leading-[1.25] tracking-[0.32px];
+    @apply bg-linear-to-b/srgb from-orange-dark from-[2.4%] via-orange-light via-[52.9%] to-orange-dark;
+    @apply text-base leading-[1.125] tracking-[0.32px];
 
     & > * {
       @apply max-w-(--content-width) w-full mx-auto;
