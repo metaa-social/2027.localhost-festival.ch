@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Bubble from "../components/Bubble.astro";
 import BubbleArrow from "../components/BubbleArrow.astro";
-import Contours from "../components/Contours.astro";
+import BackgroundAnimation from "../components/BackgroundAnimation.astro";
 import Newsletter from "../components/Newsletter.astro";
 import PageHeader from "../components/PageHeader.astro";
 
@@ -30,7 +30,7 @@ const {
 
 <Layout title={title} description={description}>
   <main class="holding">
-    <Contours />
+    <BackgroundAnimation src="/animations/homepage.json" />
 
     <PageHeader {...globals.data} />
 

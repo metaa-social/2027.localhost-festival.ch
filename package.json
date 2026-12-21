@@ -15,6 +15,7 @@
     "@tailwindcss/vite": "^4.1.18",
     "astro": "^5.17.1",
     "hls-video-element": "^1.5.10",
+    "lottie-web": "^5.13.0",
     "media-chrome": "^4.17.2",
     "tailwindcss": "^4.1.18"
   },

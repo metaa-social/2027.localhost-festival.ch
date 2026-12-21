@@ -322,6 +322,11 @@
     }
   }
 
+  .backgroundAnimation {
+    @apply absolute inset-y-0 left-1/2 -translate-x-1/2 -z-20 w-dvw;
+    @apply pointer-events-none;
+  }
+
   .contours {
     @apply absolute top-0 left-1/2 -translate-x-1/2 -z-20;
     @apply w-dvw min-w-[900px] max-w-none;
@@ -341,10 +346,10 @@
     @apply leading-[0.985] tracking-normal whitespace-nowrap;
     font-size: clamp(2.5rem, 9.6vw, 11rem);
 
-    /* A thinner outline leaves a gap between the "1" and the "0" of "21.03". */
+    /* Thinner outline than the small texts. Below about 0.18em, check the gap between the "1" and the "0" of "21.03". */
     & .bubble,
     & .bubbleArrow {
-      --bubble-size: 0.24em;
+      --bubble-size: 0.18em;
     }
 
     /* No x-height band here: the outline follows the letters only. */
