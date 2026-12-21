@@ -1,0 +1,29 @@
+---
+// Full-screen Lottie animation behind the page (like background-size: cover).
+// The file is in public/ and loads after the page, so it does not slow the first display.
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<div class="backgroundAnimation" data-src={src} aria-hidden="true"></div>
+
+<script>
+  import lottie from "lottie-web/build/player/lottie_light_canvas";
+
+  for (const el of document.querySelectorAll<HTMLElement>(".backgroundAnimation")) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const anim = lottie.loadAnimation({
+      container: el,
+      renderer: "canvas",
+      loop: true,
+      autoplay: !still,
+      path: el.dataset.src,
+      rendererSettings: { preserveAspectRatio: "xMidYMid slice" },
+    });
+    // Reduced motion: show one frame, without movement.
+    if (still) anim.addEventListener("DOMLoaded", () => anim.goToAndStop(0, true));
+  }
+</script>
