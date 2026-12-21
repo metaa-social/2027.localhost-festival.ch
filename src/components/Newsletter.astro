@@ -2,8 +2,7 @@
 import Bubble from "./Bubble.astro";
 import * as m from "../paraglide/messages";
 
-// Link to the Mailjet signup form. Mailjet only accepts signups sent from its
-// own page, so an email field here would not work.
+// Link to the newsletter page, which shows the Mailjet signup form.
 interface Props {
   href: string;
   class?: string;
@@ -12,6 +11,6 @@ interface Props {
 const { href, class: className } = Astro.props;
 ---
 
-<a class:list={["newsletter", className]} href={href} target="_blank">
+<a class:list={["newsletter", className]} href={href}>
   <Bubble text={m.newsletter_submit()} />
 </a>

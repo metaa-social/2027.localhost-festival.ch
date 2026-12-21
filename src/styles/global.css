@@ -400,6 +400,31 @@
     }
   }
 
+  /* ---- Newsletter page ---- */
+
+  .newsletterPage {
+    @apply flex flex-col items-center gap-y-8 tablet:gap-y-10 mb-auto;
+
+    & h1 {
+      @apply leading-[1.24] tracking-normal whitespace-nowrap;
+      font-size: clamp(2rem, 4.5vw, 4rem);
+
+      & .bubble {
+        --bubble-size: 0.2em;
+      }
+    }
+
+    /* The inside of the form is styled in Mailjet, not here. */
+    & .newsletterPage__form {
+      @apply w-full max-w-xl overflow-hidden rounded-4xl bg-white drop-shadow-bubble;
+
+      & iframe {
+        @apply block w-full border-0;
+        min-height: 26rem; /* until the Mailjet script sets the real height */
+      }
+    }
+  }
+
   .nav {
     @apply flex flex-wrap;
 
