@@ -1,0 +1,26 @@
+---
+import Bubble from "./Bubble.astro";
+import * as m from "../paraglide/messages";
+
+interface Props {
+  title: string;
+  punchline: string;
+  dateText: string;
+  addressText: string;
+  orgHref: string;
+  orgAbbrev: string;
+}
+
+const { title, punchline, dateText, addressText, orgHref, orgAbbrev } = Astro.props;
+---
+
+<header class="pageHeader">
+  <a class="pageHeader__title" href="/"><Bubble text={title} /></a>
+  <Bubble text={punchline} class="pageHeader__punchline" />
+  <span class="pageHeader__datetime bubbleGroup">
+    <Bubble text={dateText} /><br /><Bubble text={addressText} />
+  </span>
+  <span class="pageHeader__org bubbleGroup">
+    <Bubble text={m.hosted_by()} /><br /><a href={orgHref}><Bubble text={orgAbbrev} /></a>
+  </span>
+</header>

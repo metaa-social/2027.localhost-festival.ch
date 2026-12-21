@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Bubble from "../components/Bubble.astro";
+import Contours from "../components/Contours.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+import * as m from "../paraglide/messages";
+
+import { getEntry } from "astro:content";
+import { setLocale } from "../paraglide/runtime";
+
+const locale = Astro.currentLocale as "en" | "fr";
+setLocale(locale);
+
+const globals = await getEntry("globals", locale);
+if (!globals) {
+  throw new Error("Globals data file missing");
+}
+const { title, description, newsletterHref } = globals.data;
+---
+
+<Layout title={`${m.newsletter_title()} – ${title}`} description={description}>
+  <main class="holding">
+    <Contours />
+    <PageHeader {...globals.data} />
+
+    <div class="newsletterPage">
+      <h1><Bubble text={m.newsletter_title()} /></h1>
+      {/* Mailjet only accepts signups sent from its own form, so we embed it. */}
+      <div class="newsletterPage__form">
+        <iframe
+          data-w-type="embedded"
+          src={newsletterHref}
+          title={m.newsletter_title()}
+          scrolling="no"></iframe>
+      </div>
+    </div>
+  </main>
+
+  {/* Mailjet script: fits the iframe height to the form */}
+  <script is:inline src="https://app.mailjet.com/pas-nc-embedded-v1.js"></script>
+</Layout>
